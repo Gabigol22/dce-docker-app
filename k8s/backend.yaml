@@ -1,0 +1,49 @@
+# Backend: Flask REST API
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  labels:
+    app: backend
+spec:
+  replicas: 1   # data is kept in memory, so we use only one replica
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: ghcr.io/gabigol22/dce-docker-app-backend:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 5000
+          # Kubernetes uses the /health endpoint (like the docker compose healthcheck)
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+# Service named "backend" so the frontend (nginx) can reach it at http://backend:5000,
+# the same name as in docker-compose.yml
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+spec:
+  selector:
+    app: backend
+  ports:
+    - port: 5000
+      targetPort: 5000
