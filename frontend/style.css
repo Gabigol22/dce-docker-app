@@ -1,0 +1,6 @@
+body { font-family: sans-serif; max-width: 600px; margin: 40px auto; }
+li { margin: 6px 0; }
+li.done span { text-decoration: line-through; color: gray; }
+button { margin-left: 8px; }
+#health.ok { color: green; }
+#health.error { color: red; }

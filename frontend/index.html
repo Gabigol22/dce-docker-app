@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>DCE Task List</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>DCE Task List</h1>
+  <p>Backend status: <span id="health">checking...</span></p>
+
+  <form id="new-task">
+    <input id="title" placeholder="New task" required>
+    <button type="submit">Add</button>
+  </form>
+
+  <ul id="tasks"></ul>
+
+  <script src="app.js"></script>
+</body>
+</html>
